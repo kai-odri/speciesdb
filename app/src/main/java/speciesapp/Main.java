@@ -8,11 +8,11 @@ public class Main {
     public static void main(String[] args) throws Exception {
         int port = 8080;
 
-        // Allow CLI flag --port=9090
+        // CLI flag parsing
         for (String arg : args) {
             if (arg.startsWith("--port=")) {
                 try {
-                    port = Integer.parseInt(arg.substring("--port=".length()));
+                    port = Integer.parseInt(arg.substring("--port=".length())); // can specify a port default is 8080
                 } catch (NumberFormatException e) {
                     System.err.println("Invalid port flag: " + arg);
                     System.exit(1);
@@ -20,10 +20,10 @@ public class Main {
             }
         }
 
-        System.out.println("Starting embedded Jetty server on port " + port);
-        Server server = new Server(port);
+        System.out.println("Starting embedded Jetty server on port " + port); 
+        Server server = new Server(port); //create new server object on port
 
-        WebAppContext context = new WebAppContext();
+        WebAppContext context = new WebAppContext();  //webappcontext to serve jsps
 
         context.setContextPath("/");
         context.setResourceBase("src/main/webapp");
@@ -31,13 +31,13 @@ public class Main {
         context.setParentLoaderPriority(true);
         context.addServlet(LoginServlet.class, "/login");
 
-        // Required for JSP support
+        // required for JSP support in jetty?
         context.setAttribute("org.eclipse.jetty.server.webapp.ContainerIncludeJarPattern", ".*/.*\\.jar$");
 
-        // Set temp directory for compiled JSPs
+        // set temp directory for compiled JSPs
         context.setTempDirectory(new java.io.File("build/tmp/jsp"));
 
-        // Enable directory listing off and development mode
+        // enable directory listing off and development mode
         context.setInitParameter("org.eclipse.jetty.servlet.Default.dirAllowed", "false");
         context.setInitParameter("development", "true");
 
