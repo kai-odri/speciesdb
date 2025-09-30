@@ -30,8 +30,11 @@ dependencies {
     // compileOnly("javax.servlet:javax.servlet-api:4.0.1")
     compileOnly("jakarta.servlet:jakarta.servlet-api:5.0.0")
     // JSP + JSTL
-    implementation("javax.servlet.jsp:javax.servlet.jsp-api:2.3.3")
-    implementation("javax.servlet:jstl:1.2")
+    //implementation("javax.servlet.jsp:javax.servlet.jsp-api:2.3.3")
+    //implementation("javax.servlet:jstl:1.2")
+
+    implementation("jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:2.0.0")
+    runtimeOnly("org.glassfish.web:jakarta.servlet.jsp.jstl:2.0.0")
     
     // MySQL connector
     implementation("mysql:mysql-connector-java:8.0.33")
