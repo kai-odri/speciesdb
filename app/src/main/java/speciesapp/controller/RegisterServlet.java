@@ -14,7 +14,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-
+// SO THIS IS JUST MOSTLY THE SAME AS LOGINSERVLET BECAUSE ITS NOT DONE YET
 @WebServlet("/register")
 public class RegisterServlet extends HttpServlet {
 

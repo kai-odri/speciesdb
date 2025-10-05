@@ -14,7 +14,7 @@
     <h1>Welcome, <%= session.getAttribute("username") %>!</h1>
     <p>You have successfully logged in.</p>
 
-    <div id="coolBox">This is going to pop 🔥</div>
+    <div id="coolBox">test</div>
     <p>Hello, ${sessionScope.username}</p>
     <a href="species.jsp">View All Species</a>
 </body>

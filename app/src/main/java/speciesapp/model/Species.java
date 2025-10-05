@@ -1,5 +1,6 @@
 package speciesapp.model;
 
+// class for species objects
 public class Species {
     private int speciesId;
     private String commonName;
@@ -10,6 +11,7 @@ public class Species {
 
     public Species() {}
 
+    // getters + setters for each field BOILERPLATE
     public int getSpeciesId() { return speciesId; }
     public void setSpeciesId(int speciesId) { this.speciesId = speciesId; }
 
@@ -28,3 +30,4 @@ public class Species {
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
 }
+
